@@ -1,9 +1,10 @@
+const TAX_RATE = 0.05;
+
 function calculateTax(subtotal) {
-  // Basic tax calculation
-  console.log("Subtotal for tax:", subtotal);
-  return subtotal * -0.05; // INTENTIONALLY BROKEN: Negative tax? 
+  if (typeof subtotal !== 'number' || subtotal < 0) {
+    throw new TypeError('subtotal must be a non-negative number');
+  }
+  return subtotal * TAX_RATE;
 }
 
 module.exports = calculateTax;
-// testing something
-// branch2 test
